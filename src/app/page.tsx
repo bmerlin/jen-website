@@ -1,5 +1,12 @@
 import Image from "next/image";
 
+import { SiteButtons } from "@/components/site-buttons";
+import {
+  DEFAULT_HERO_BUTTONS,
+  DEFAULT_NAV,
+  resolveSections,
+  type ResolvedSection,
+} from "@/lib/layout";
 import {
   getEducation,
   getExperience,
@@ -12,6 +19,7 @@ import type {
   Education,
   Experience,
   Metric,
+  SectionKey,
   SiteConfig,
   SkillGroup,
   Testimonial,
@@ -43,25 +51,52 @@ export default async function Home() {
       getTestimonials(),
     ]);
 
+  // Testimonials only render when there's at least one to show.
+  const sections = resolveSections(site).filter(
+    (sec) => sec.key !== "testimonials" || testimonials.length > 0
+  );
+  const visible = new Set<SectionKey>(sections.map((sec) => sec.key));
+  const ctx = { site, visible };
+
+  const render = (sec: ResolvedSection) => {
+    switch (sec.key) {
+      case "story":
+        return <PivotNarrative key={sec.key} config={sec} {...ctx} />;
+      case "metrics":
+        return <MetricsBand key={sec.key} config={sec} metrics={metrics} {...ctx} />;
+      case "experience":
+        return <ExperienceSection key={sec.key} config={sec} experience={experience} {...ctx} />;
+      case "education":
+        return <EducationSection key={sec.key} config={sec} education={education} {...ctx} />;
+      case "skills":
+        return <SkillsSection key={sec.key} config={sec} skills={skills} {...ctx} />;
+      case "testimonials":
+        return <TestimonialsSection key={sec.key} config={sec} testimonials={testimonials} {...ctx} />;
+      case "contact":
+        return <ContactSection key={sec.key} config={sec} {...ctx} />;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Nav site={site} />
-      <Hero site={site} />
-      <PivotNarrative site={site} />
-      <MetricsBand metrics={metrics} />
-      <ExperienceSection site={site} experience={experience} />
-      <EducationSection education={education} />
-      <SkillsSection skills={skills} />
-      {testimonials.length > 0 && (
-        <TestimonialsSection testimonials={testimonials} />
-      )}
-      <ContactSection site={site} />
+      <Nav site={site} visible={visible} />
+      <Hero site={site} visible={visible} />
+      {sections.map(render)}
       <Footer site={site} />
     </div>
   );
 }
 
-function Nav({ site }: { site: SiteConfig }) {
+type SectionProps = {
+  config: ResolvedSection;
+  site: SiteConfig;
+  visible: Set<SectionKey>;
+};
+
+function Nav({ site, visible }: { site: SiteConfig; visible: Set<SectionKey> }) {
+  const links = (site.navLinks?.length ? site.navLinks : DEFAULT_NAV).filter(
+    (l) => l.label && visible.has(l.section)
+  );
   return (
     <nav className="sticky top-0 z-10 border-b border-border/60 bg-background/85 backdrop-blur">
       <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
@@ -69,33 +104,20 @@ function Nav({ site }: { site: SiteConfig }) {
           {site.name}
         </a>
         <ul className="hidden gap-7 text-sm text-muted-foreground sm:flex">
-          <li>
-            <a href="#story" className="hover:text-foreground">
-              Story
-            </a>
-          </li>
-          <li>
-            <a href="#experience" className="hover:text-foreground">
-              Experience
-            </a>
-          </li>
-          <li>
-            <a href="#education" className="hover:text-foreground">
-              Education
-            </a>
-          </li>
-          <li>
-            <a href="#contact" className="hover:text-foreground">
-              Contact
-            </a>
-          </li>
+          {links.map((l, i) => (
+            <li key={l._key ?? i}>
+              <a href={`#${l.section}`} className="hover:text-foreground">
+                {l.label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
     </nav>
   );
 }
 
-function Hero({ site }: { site: SiteConfig }) {
+function Hero({ site, visible }: { site: SiteConfig; visible: Set<SectionKey> }) {
   return (
     <section id="top" className="border-b border-border/60">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
@@ -109,20 +131,11 @@ function Hero({ site }: { site: SiteConfig }) {
           <p className="mt-8 max-w-xl font-serif text-2xl leading-snug text-foreground/90 sm:text-3xl">
             {site.tagline}
           </p>
-          <div className="mt-10 flex flex-wrap gap-3">
-            <a
-              href="#contact"
-              className="inline-flex h-11 items-center rounded-md bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
-            >
-              Get in touch
-            </a>
-            <a
-              href="#story"
-              className="inline-flex h-11 items-center rounded-md border border-border bg-background px-6 text-sm font-medium transition-colors hover:bg-muted"
-            >
-              Read the pivot story
-            </a>
-          </div>
+          <SiteButtons
+            buttons={site.heroButtons?.length ? site.heroButtons : DEFAULT_HERO_BUTTONS}
+            site={site}
+            visible={visible}
+          />
         </div>
         <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-foreground/5 lg:aspect-auto lg:min-h-[560px]">
           <Image
@@ -139,16 +152,16 @@ function Hero({ site }: { site: SiteConfig }) {
   );
 }
 
-function PivotNarrative({ site }: { site: SiteConfig }) {
+function PivotNarrative({ config, site, visible }: SectionProps) {
   return (
     <section id="story" className="border-b border-border/60 bg-secondary/40">
       <div className="mx-auto grid max-w-5xl gap-10 px-6 py-20 sm:grid-cols-[1fr_2fr] sm:py-28">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            The Story
+            {config.eyebrow}
           </p>
           <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-            Why pharmaceutical sales. Why now.
+            {config.heading}
           </h2>
         </div>
         <div className="space-y-6 text-base leading-7 text-foreground/85">
@@ -156,28 +169,23 @@ function PivotNarrative({ site }: { site: SiteConfig }) {
             &ldquo;{site.pivotStatement}&rdquo;
           </p>
           <p>{site.description}</p>
-          <p>
-            Pharmaceutical sales asks for a specific intersection: scientific
-            literacy a clinician will respect, and the discipline of
-            consultative, relationship-driven selling. I&rsquo;ve been
-            building both ends of that intersection for the better part of a
-            decade — first by training, then by practice, and now by choice.
-          </p>
+          {config.body && <p>{config.body}</p>}
+          <SiteButtons buttons={config.buttons} site={site} visible={visible} className="pt-2" />
         </div>
       </div>
     </section>
   );
 }
 
-function MetricsBand({ metrics }: { metrics: Metric[] }) {
+function MetricsBand({ config, site, visible, metrics }: SectionProps & { metrics: Metric[] }) {
   return (
-    <section className="border-b border-border/60">
+    <section id="metrics" className="border-b border-border/60">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-          By the Numbers
+          {config.eyebrow}
         </p>
         <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-          A track record of revenue, relationships, and reach.
+          {config.heading}
         </h2>
         <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {metrics.map((m) => (
@@ -194,26 +202,26 @@ function MetricsBand({ metrics }: { metrics: Metric[] }) {
             </div>
           ))}
         </div>
+        <SiteButtons buttons={config.buttons} site={site} visible={visible} />
       </div>
     </section>
   );
 }
 
 function ExperienceSection({
+  config,
   site,
+  visible,
   experience,
-}: {
-  site: SiteConfig;
-  experience: Experience[];
-}) {
+}: SectionProps & { experience: Experience[] }) {
   return (
     <section id="experience" className="border-b border-border/60 bg-secondary/40">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-          Experience
+          {config.eyebrow}
         </p>
         <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-          {site.experienceHeading ?? "Fifteen plus years of commercial leadership."}
+          {config.heading}
         </h2>
         <ol className="mt-12 space-y-10">
           {experience.map((role) => (
@@ -238,7 +246,7 @@ function ExperienceSection({
                   </p>
                 )}
                 <ul className="mt-4 space-y-2 text-sm leading-6 text-foreground/85">
-                  {role.highlights.map((h) => (
+                  {(role.highlights ?? []).map((h) => (
                     <li key={h} className="flex gap-3">
                       <span
                         aria-hidden
@@ -252,22 +260,24 @@ function ExperienceSection({
             </li>
           ))}
         </ol>
+        <SiteButtons buttons={config.buttons} site={site} visible={visible} />
       </div>
     </section>
   );
 }
 
-function EducationSection({ education }: { education: Education[] }) {
+function EducationSection({ config, site, visible, education }: SectionProps & { education: Education[] }) {
   return (
     <section id="education" className="border-b border-border/60">
       <div className="mx-auto grid max-w-5xl gap-10 px-6 py-20 sm:grid-cols-[1fr_2fr] sm:py-24">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-            Education
+            {config.eyebrow}
           </p>
           <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-            A clinical foundation, not a career-change crash course.
+            {config.heading}
           </h2>
+          <SiteButtons buttons={config.buttons} site={site} visible={visible} className="mt-8" />
         </div>
         <ul className="space-y-6">
           {education.map((e) => (
@@ -289,42 +299,48 @@ function EducationSection({ education }: { education: Education[] }) {
   );
 }
 
-function SkillsSection({ skills }: { skills: SkillGroup[] }) {
+function SkillsSection({ config, site, visible, skills }: SectionProps & { skills: SkillGroup[] }) {
   return (
-    <section className="border-b border-border/60 bg-secondary/40">
+    <section id="skills" className="border-b border-border/60 bg-secondary/40">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-          Capabilities
+          {config.eyebrow}
         </p>
         <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-          What I bring to a territory.
+          {config.heading}
         </h2>
         <div className="mt-12 grid gap-8 sm:grid-cols-2">
           {skills.map((group) => (
             <div key={group._id}>
               <p className="font-serif text-xl">{group.category}</p>
               <ul className="mt-4 space-y-2 text-sm leading-6 text-foreground/85">
-                {group.items.map((item) => (
+                {(group.items ?? []).map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             </div>
           ))}
         </div>
+        <SiteButtons buttons={config.buttons} site={site} visible={visible} />
       </div>
     </section>
   );
 }
 
-function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) {
+function TestimonialsSection({
+  config,
+  site,
+  visible,
+  testimonials,
+}: SectionProps & { testimonials: Testimonial[] }) {
   return (
-    <section className="border-b border-border/60">
+    <section id="testimonials" className="border-b border-border/60">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-          References
+          {config.eyebrow}
         </p>
         <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-          What collaborators say.
+          {config.heading}
         </h2>
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {testimonials.map((t) => (
@@ -342,25 +358,26 @@ function TestimonialsSection({ testimonials }: { testimonials: Testimonial[] }) 
             </figure>
           ))}
         </div>
+        <SiteButtons buttons={config.buttons} site={site} visible={visible} />
       </div>
     </section>
   );
 }
 
-function ContactSection({ site }: { site: SiteConfig }) {
+function ContactSection({ config, site, visible }: SectionProps) {
   return (
     <section id="contact" className="bg-primary text-primary-foreground">
       <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
         <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-70">
-          Contact
+          {config.eyebrow}
         </p>
         <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-5xl">
-          Ready to talk territory.
+          {config.heading}
         </h2>
-        <p className="mt-6 max-w-2xl text-base leading-7 opacity-90">
-          For recruiters, hiring managers, and district managers — the fastest
-          way to reach me is email. I respond within one business day.
-        </p>
+        {config.body && (
+          <p className="mt-6 max-w-2xl text-base leading-7 opacity-90">{config.body}</p>
+        )}
+        <SiteButtons buttons={config.buttons} site={site} visible={visible} onDark />
         <dl className="mt-10 grid gap-6 sm:grid-cols-3">
           <div>
             <dt className="font-mono text-xs uppercase tracking-[0.2em] opacity-60">

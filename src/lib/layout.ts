@@ -1,0 +1,84 @@
+import type { ButtonConfig, NavLinkConfig, SectionConfig, SectionKey, SiteConfig } from "@/sanity/types";
+
+// Fallbacks mirror the copy that was hard-coded before the layout moved into
+// Sanity, so the site renders identically when a field is left blank.
+export type ResolvedSection = SectionConfig & { eyebrow: string; heading: string };
+
+export const DEFAULT_SECTIONS: ResolvedSection[] = [
+  {
+    key: "story",
+    eyebrow: "The Story",
+    heading: "Why pharmaceutical sales. Why now.",
+    body:
+      "Pharmaceutical sales asks for a specific intersection: scientific literacy a clinician will respect, and the discipline of consultative, relationship-driven selling. I’ve been building both ends of that intersection for the better part of a decade — first by training, then by practice, and now by choice.",
+  },
+  { key: "metrics", eyebrow: "By the Numbers", heading: "A track record of revenue, relationships, and reach." },
+  { key: "experience", eyebrow: "Experience", heading: "Fifteen plus years of commercial leadership." },
+  { key: "education", eyebrow: "Education", heading: "A clinical foundation, not a career-change crash course." },
+  { key: "skills", eyebrow: "Capabilities", heading: "What I bring to a territory." },
+  { key: "testimonials", eyebrow: "References", heading: "What collaborators say." },
+  {
+    key: "contact",
+    eyebrow: "Contact",
+    heading: "Ready to talk territory.",
+    body:
+      "For recruiters, hiring managers, and district managers — the fastest way to reach me is email. I respond within one business day.",
+  },
+];
+
+export const DEFAULT_HERO_BUTTONS: ButtonConfig[] = [
+  { label: "Get in touch", linkType: "section", section: "contact", style: "primary" },
+  { label: "Read the pivot story", linkType: "section", section: "story", style: "secondary" },
+];
+
+export const DEFAULT_NAV: NavLinkConfig[] = [
+  { label: "Story", section: "story" },
+  { label: "Experience", section: "experience" },
+  { label: "Education", section: "education" },
+  { label: "Contact", section: "contact" },
+];
+
+const defaultFor = (key: SectionKey) => DEFAULT_SECTIONS.find((d) => d.key === key)!;
+
+// Sections in Jen's chosen order, blanks filled from defaults, hidden ones
+// dropped. If she hasn't set an order yet, use the original one.
+export function resolveSections(site: SiteConfig): ResolvedSection[] {
+  const chosen: SectionConfig[] = site.sections?.length ? site.sections : DEFAULT_SECTIONS;
+  const seen = new Set<SectionKey>();
+  return chosen
+    .filter((s) => s.key && defaultFor(s.key) && !seen.has(s.key) && seen.add(s.key))
+    .filter((s) => !s.hidden)
+    .map((s) => {
+      const d = defaultFor(s.key);
+      const legacyHeading = s.key === "experience" ? site.experienceHeading : undefined;
+      return {
+        ...s,
+        eyebrow: s.eyebrow || d.eyebrow,
+        heading: s.heading || legacyHeading || d.heading,
+        body: s.body || d.body,
+      };
+    });
+}
+
+// Where a button goes, or null if it can't go anywhere (missing phone, hidden
+// section, …) — those buttons are skipped rather than rendered broken.
+export function buttonHref(b: ButtonConfig, site: SiteConfig, visible: Set<SectionKey>) {
+  switch (b.linkType) {
+    case "section":
+      return b.section && visible.has(b.section) ? `#${b.section}` : null;
+    case "email":
+      return site.email ? `mailto:${site.email}` : null;
+    case "phone":
+      return site.phone ? `tel:${site.phone.replace(/[^\d+]/g, "")}` : null;
+    case "linkedin":
+      return site.linkedin ?? null;
+    case "resume":
+      return site.resumeUrl ?? null;
+    case "url":
+      return b.url ?? null;
+    default:
+      return null;
+  }
+}
+
+export const isExternal = (href: string) => /^https?:\/\//.test(href);

@@ -13,6 +13,43 @@ export type SiteConfig = {
   phone?: string;
   linkedin?: string;
   resumeUrl?: string;
+  heroButtons?: ButtonConfig[];
+  navLinks?: NavLinkConfig[];
+  sections?: SectionConfig[];
+};
+
+export type SectionKey =
+  | "story"
+  | "metrics"
+  | "experience"
+  | "education"
+  | "skills"
+  | "testimonials"
+  | "contact";
+
+export type ButtonConfig = {
+  _key?: string;
+  label: string;
+  linkType: "section" | "email" | "phone" | "linkedin" | "resume" | "url";
+  section?: SectionKey;
+  url?: string;
+  style?: "primary" | "secondary";
+};
+
+export type NavLinkConfig = {
+  _key?: string;
+  label: string;
+  section: SectionKey;
+};
+
+export type SectionConfig = {
+  _key?: string;
+  key: SectionKey;
+  hidden?: boolean;
+  eyebrow?: string;
+  heading?: string;
+  body?: string;
+  buttons?: ButtonConfig[];
 };
 
 export type Metric = {
@@ -30,7 +67,7 @@ export type Experience = {
   startDate: string;
   endDate?: string;
   summary?: string;
-  highlights: string[];
+  highlights: string[] | null;
 };
 
 export type Education = {
@@ -46,7 +83,7 @@ export type Education = {
 export type SkillGroup = {
   _id: string;
   category: string;
-  items: string[];
+  items: string[] | null;
 };
 
 export type Testimonial = {

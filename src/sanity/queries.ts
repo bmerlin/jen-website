@@ -12,7 +12,11 @@ import type {
 
 const SITE_QUERY = groq`*[_type == "site"][0]{
   name, title, tagline, pivotStatement, description, experienceHeading, location,
-  email, phone, linkedin, resumeUrl
+  email, phone, linkedin, resumeUrl,
+  heroButtons[]{_key, label, linkType, section, url, style},
+  navLinks[]{_key, label, section},
+  sections[]{_key, key, hidden, eyebrow, heading, body,
+    buttons[]{_key, label, linkType, section, url, style}}
 }`;
 
 const METRICS_QUERY = groq`*[_type == "metric"] | order(order asc, _createdAt asc){
