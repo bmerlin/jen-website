@@ -1,1 +1,14 @@
 @AGENTS.md
+
+## Updating copy (Blair + Claude)
+
+All site copy lives in Sanity (project `vmh4kdzy`, dataset `production`), not in code.
+Jen edits at https://jen-brewster.sanity.studio. Blair pastes copy here; Claude updates it directly:
+
+- Read/write via the signed-in Sanity CLI from `studio/` (prefix `SANITY_STUDIO_PROJECT_ID=vmh4kdzy`):
+  `npx sanity documents query '<GROQ>'`, `get <id>`, `create --replace <file.json>`.
+  Schemas are in `studio/schemas/`; doc IDs look like `experience.paine-group.2021-06`, `site`.
+- Always `get` the doc fresh first (Jen may have edited it in Studio), show Blair the before/after, then write.
+- Publishing to `production` fires the `cloudflare-rebuild` webhook → Cloudflare rebuilds the static site
+  (jenleighbrewster.com) in a few minutes. No git commit needed for copy changes.
+- `SANITY_WRITE_TOKEN` in `.env.local` was found revoked (2026-11-27); the CLI login is what works.
