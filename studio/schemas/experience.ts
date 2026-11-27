@@ -35,7 +35,7 @@ export const experience = defineType({
       title: "End date (leave blank if current)",
       description: "Format: YYYY-MM (e.g., 2022-05). Leave blank for current role.",
       type: "string",
-      validation: (R) => R.regex(/^\d{4}(-\d{2})?(-\d{2})?$/).custom((v) => v !== ""),
+      validation: (R) => R.regex(/^\d{4}(-\d{2})?(-\d{2})?$/).custom((v) => v !== "" || "Clear this field completely for a current role."),
     }),
     defineField({
       name: "summary",
