@@ -1,4 +1,4 @@
-import type { PortableTextBlock } from "@portabletext/react";
+import type { PortableTextBlock } from "@/components/rich-text";
 
 // Hand-written TS types that mirror the GROQ projections in queries.ts. Keep
 // these in sync with both the queries and the Sanity schemas.
