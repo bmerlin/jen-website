@@ -13,5 +13,7 @@ export const sanityClient = createClient({
   apiVersion,
   useCdn: false,
   token,
-  perspective: "published",
+  // Local preview builds can set SANITY_PERSPECTIVE=drafts to render unpublished
+  // edits; production (Cloudflare) always builds from published content.
+  perspective: process.env.SANITY_PERSPECTIVE === "drafts" ? "drafts" : "published",
 });

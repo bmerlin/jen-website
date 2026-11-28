@@ -19,8 +19,8 @@ const cormorant = Cormorant_Garamond({
 export async function generateMetadata(): Promise<Metadata> {
   const site = await getSite();
   return {
-    title: `${site.name} · ${site.title}`,
-    description: site.description,
+    title: site.browserTitle || `${site.name} · ${site.title}`,
+    description: site.description || site.tagline,
   };
 }
 

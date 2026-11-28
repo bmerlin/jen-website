@@ -11,11 +11,11 @@ import type {
 } from "./types";
 
 const SITE_QUERY = groq`*[_type == "site"][0]{
-  name, title, tagline, pivotStatement, description, experienceHeading, location,
+  name, browserTitle, title, titleLine2, tagline, pivotStatement, description, experienceHeading, location,
   email, phone, linkedin, resumeUrl,
   heroButtons[]{_key, label, linkType, section, url, style},
   navLinks[]{_key, label, section},
-  sections[]{_key, key, hidden, eyebrow, heading, body,
+  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, table,
     buttons[]{_key, label, linkType, section, url, style}}
 }`;
 

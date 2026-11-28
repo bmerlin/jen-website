@@ -2,8 +2,6 @@ import { defineField, defineType } from "sanity";
 
 import { SECTION_OPTIONS, sectionTitle } from "./sections";
 
-// Bodies only render for sections whose layout has a paragraph slot.
-const HAS_BODY = ["story", "contact"];
 
 export const pageSection = defineType({
   name: "pageSection",
@@ -37,11 +35,75 @@ export const pageSection = defineType({
       type: "string",
     }),
     defineField({
+      name: "subheading",
+      title: "Subheading",
+      description: "Optional line under the heading.",
+      type: "string",
+    }),
+    defineField({
       name: "body",
-      title: "Paragraph",
+      title: "Paragraphs (plain)",
+      description: "Simple text. Leave a blank line between paragraphs. Use 'Rich text' below instead if you need subheadings, bold, or links.",
       type: "text",
-      rows: 5,
-      hidden: ({ parent }) => !HAS_BODY.includes(parent?.key),
+      rows: 6,
+    }),
+    defineField({
+      name: "richBody",
+      title: "Rich text",
+      description: "Paragraphs with subheadings, bullet lists, bold, and links. Shown after the plain paragraphs.",
+      type: "array",
+      of: [
+        {
+          type: "block",
+          styles: [
+            { title: "Paragraph", value: "normal" },
+            { title: "Subheading", value: "h3" },
+            { title: "Quote", value: "blockquote" },
+          ],
+          lists: [{ title: "Bullets", value: "bullet" }],
+          marks: {
+            decorators: [
+              { title: "Bold", value: "strong" },
+              { title: "Italic", value: "em" },
+            ],
+            annotations: [
+              {
+                name: "link",
+                title: "Link",
+                type: "object",
+                fields: [{ name: "href", title: "Web address", type: "url" }],
+              },
+            ],
+          },
+        },
+      ],
+    }),
+    defineField({
+      name: "table",
+      title: "Two-column table",
+      description: "Optional — e.g., services and what each looks like.",
+      type: "object",
+      options: { collapsible: true, collapsed: true },
+      fields: [
+        { name: "leftHeader", title: "Left column header", type: "string" },
+        { name: "rightHeader", title: "Right column header", type: "string" },
+        {
+          name: "rows",
+          title: "Rows",
+          type: "array",
+          of: [
+            {
+              type: "object",
+              name: "tableRow",
+              fields: [
+                { name: "term", title: "Left", type: "string", validation: (R) => R.required() },
+                { name: "detail", title: "Right", type: "text", rows: 3 },
+              ],
+              preview: { select: { title: "term", subtitle: "detail" } },
+            },
+          ],
+        },
+      ],
     }),
     defineField({
       name: "buttons",

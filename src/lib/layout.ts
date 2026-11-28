@@ -17,6 +17,8 @@ export const DEFAULT_SECTIONS: ResolvedSection[] = [
   { key: "education", eyebrow: "Education", heading: "A clinical foundation, not a career-change crash course." },
   { key: "skills", eyebrow: "Capabilities", heading: "What I bring to a territory." },
   { key: "testimonials", eyebrow: "References", heading: "What collaborators say." },
+  { key: "consulting", eyebrow: "Consulting", heading: "" },
+  { key: "mountain", eyebrow: "On The Mountain Resilience Project", heading: "" },
   {
     key: "contact",
     eyebrow: "Contact",
@@ -40,29 +42,31 @@ export const DEFAULT_NAV: NavLinkConfig[] = [
 
 const defaultFor = (key: SectionKey) => DEFAULT_SECTIONS.find((d) => d.key === key)!;
 
-// Sections in Jen's chosen order, blanks filled from defaults, hidden ones
-// dropped. If she hasn't set an order yet, use the original one.
+// Sections in Jen's chosen order, hidden ones dropped. Until she has set up
+// sections in the Studio, the original layout and copy are used. Once she has,
+// her fields are taken as written — a blank heading means no heading, not the
+// old default (which would resurface retired copy).
 export function resolveSections(site: SiteConfig): ResolvedSection[] {
-  const chosen: SectionConfig[] = site.sections?.length ? site.sections : DEFAULT_SECTIONS;
+  const configured = Boolean(site.sections?.length);
+  const chosen: SectionConfig[] = configured ? site.sections! : DEFAULT_SECTIONS;
   const seen = new Set<SectionKey>();
   return chosen
     .filter((s) => s.key && defaultFor(s.key) && !seen.has(s.key) && seen.add(s.key))
     .filter((s) => !s.hidden)
     .map((s) => {
-      const d = defaultFor(s.key);
+      if (configured) return { ...s, eyebrow: s.eyebrow ?? "", heading: s.heading ?? "" };
       const legacyHeading = s.key === "experience" ? site.experienceHeading : undefined;
-      return {
-        ...s,
-        eyebrow: s.eyebrow || d.eyebrow,
-        heading: s.heading || legacyHeading || d.heading,
-        body: s.body || d.body,
-      };
+      return { ...s, heading: legacyHeading || s.heading || "", eyebrow: s.eyebrow ?? "" };
     });
 }
 
+// Plain-text paragraphs: blank lines separate paragraphs.
+export const paragraphs = (text?: string) =>
+  (text ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
 // Where a button goes, or null if it can't go anywhere (missing phone, hidden
 // section, …) — those buttons are skipped rather than rendered broken.
-export function buttonHref(b: ButtonConfig, site: SiteConfig, visible: Set<SectionKey>) {
+export function buttonHref(b: ButtonConfig, site: SiteConfig, visible: Set<string>) {
   switch (b.linkType) {
     case "section":
       return b.section && visible.has(b.section) ? `#${b.section}` : null;

@@ -1,5 +1,5 @@
 import { buttonHref, isExternal } from "@/lib/layout";
-import type { ButtonConfig, SectionKey, SiteConfig } from "@/sanity/types";
+import type { ButtonConfig, SiteConfig } from "@/sanity/types";
 
 const BASE =
   "inline-flex h-11 items-center rounded-md px-6 text-sm font-medium transition-colors";
@@ -25,7 +25,7 @@ export function SiteButtons({
 }: {
   buttons?: ButtonConfig[];
   site: SiteConfig;
-  visible: Set<SectionKey>;
+  visible: Set<string>;
   onDark?: boolean;
   className?: string;
 }) {

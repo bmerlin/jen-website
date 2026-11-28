@@ -44,6 +44,7 @@ export const education = defineType({
         list: [
           { title: "Completed", value: "completed" },
           { title: "In progress", value: "in-progress" },
+          { title: "Planned", value: "planned" },
         ],
         layout: "radio",
       },

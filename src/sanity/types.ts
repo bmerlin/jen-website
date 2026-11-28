@@ -1,12 +1,16 @@
+import type { PortableTextBlock } from "@portabletext/react";
+
 // Hand-written TS types that mirror the GROQ projections in queries.ts. Keep
 // these in sync with both the queries and the Sanity schemas.
 
 export type SiteConfig = {
   name: string;
+  browserTitle?: string;
   title: string;
+  titleLine2?: string;
   tagline: string;
-  pivotStatement: string;
-  description: string;
+  pivotStatement?: string;
+  description?: string;
   experienceHeading?: string;
   location: string;
   email: string;
@@ -25,7 +29,11 @@ export type SectionKey =
   | "education"
   | "skills"
   | "testimonials"
+  | "consulting"
+  | "mountain"
   | "contact";
+
+export type NavTarget = SectionKey | "top";
 
 export type ButtonConfig = {
   _key?: string;
@@ -39,7 +47,7 @@ export type ButtonConfig = {
 export type NavLinkConfig = {
   _key?: string;
   label: string;
-  section: SectionKey;
+  section: NavTarget;
 };
 
 export type SectionConfig = {
@@ -48,7 +56,15 @@ export type SectionConfig = {
   hidden?: boolean;
   eyebrow?: string;
   heading?: string;
+  subheading?: string;
   body?: string;
+  // Portable Text blocks; rendered by components/rich-text.tsx.
+  richBody?: PortableTextBlock[];
+  table?: {
+    leftHeader?: string;
+    rightHeader?: string;
+    rows?: { _key: string; term: string; detail?: string }[];
+  };
   buttons?: ButtonConfig[];
 };
 
@@ -77,7 +93,7 @@ export type Education = {
   field?: string;
   startDate?: string;
   endDate?: string;
-  status?: "completed" | "in-progress";
+  status?: "completed" | "in-progress" | "planned";
 };
 
 export type SkillGroup = {

@@ -2,14 +2,19 @@
 // on-page anchor IDs (#story, #contact, …) — keep in sync with
 // src/lib/sections.ts on the site side.
 export const SECTION_OPTIONS = [
-  { title: "Story", value: "story" },
+  { title: "About / Story", value: "story" },
   { title: "By the Numbers", value: "metrics" },
   { title: "Experience", value: "experience" },
   { title: "Education", value: "education" },
   { title: "Capabilities", value: "skills" },
   { title: "References", value: "testimonials" },
+  { title: "Consulting", value: "consulting" },
+  { title: "On The Mountain Resilience Project", value: "mountain" },
   { title: "Contact", value: "contact" },
 ];
 
+// Menu links can also jump back to the top of the page.
+export const NAV_TARGETS = [{ title: "Top of page (Home)", value: "top" }, ...SECTION_OPTIONS];
+
 export const sectionTitle = (key?: string) =>
-  SECTION_OPTIONS.find((o) => o.value === key)?.title ?? key ?? "Section";
+  NAV_TARGETS.find((o) => o.value === key)?.title ?? key ?? "Section";
