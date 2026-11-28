@@ -25,6 +25,20 @@ hidden sections or missing contact details are skipped. Section keys are shared 
 `studio/schemas/objects/sections.ts` and `src/sanity/types.ts` — change both together.
 Studio is Sanity v6 (needs Node ≥ 22.12); deploy it with `npx sanity deploy` from `studio/`.
 
+## Two pages (since 2026-11-28)
+
+- `/` — Ivory & Gold consulting site (`src/app/page.tsx`, `src/components/sections/`). Design approved by Jen
+  on the canvas https://claude.ai/artifact/SQCdjfCvJB7MnYUxds3HxL (boards Home-Ivory, Mountain).
+- `/on-the-mountain` — black-and-gold project page (`src/app/on-the-mountain/page.tsx`), all copy from the
+  `mountainPage` singleton. Kept out of the consulting storyline on purpose. Every link to it uses the full name
+  "On The Mountain Resilience Project".
+- Design rules from Jen: outline buttons only, no color-filled boxes (white `bg-card` boxes are fine), Cinzel +
+  Source Sans 3, palette tokens in `globals.css` (`--night` is #121210 to match the logo artwork).
+- Forms: `formEndpoint` in Site settings → submit there; blank → mailto with "[Consulting inquiry]" /
+  "[On The Mountain Resilience Project]" subjects. The project sign-up must never collect health info (no free
+  text, no participant option; keep the 988 notice). Counseling inquiries are pointed to L'esprit, not taken here.
+- HIPAA/42 CFR Part 2: never describe L'esprit clients or use client testimonials anywhere on the site.
+
 ## Build gotchas
 
 - **No one can log into the Cloudflare account** (ID `4a8c539ea9510f938f3911f0ad79fd3f`) as of 2026-11-27, so build
@@ -33,4 +47,6 @@ Studio is Sanity v6 (needs Node ≥ 22.12); deploy it with `npx sanity deploy` f
 - Keep dependencies conservative: `@portabletext/react` v8 (Node ≥ 22.12) silently failed the Cloudflare build.
   Rich text is rendered by `src/components/rich-text.tsx` instead.
 - `rm -rf .next` before a local build to check content: Next's fetch cache otherwise serves stale Sanity data.
-- `public/og-image.jpg` (link-preview card) is a static image with her name/title baked in; regenerate it if those change.
+- `public/og-image.jpg` and `public/og-mountain.jpg` (link-preview cards) are static images with text baked in;
+  regenerate them if her name/title or the logo change. `public/otm-logo-black.webp` is cropped from a colorway
+  preview — replace it with the original logo file when Jen sends it.
