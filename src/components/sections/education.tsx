@@ -18,8 +18,8 @@ export function EducationSection({
       <div
         className={
           stacked
-            ? "mx-auto max-w-5xl px-6 py-20 sm:py-24"
-            : "mx-auto grid max-w-5xl gap-10 px-6 py-20 sm:grid-cols-[1fr_2fr] sm:py-24"
+            ? "mx-auto max-w-5xl px-6 py-12 sm:py-16"
+            : "mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:grid-cols-[1fr_2fr] sm:py-16"
         }
       >
         <div>

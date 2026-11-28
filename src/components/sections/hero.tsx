@@ -7,7 +7,7 @@ import type { SiteConfig } from "@/sanity/types";
 export function Hero({ site, visible }: { site: SiteConfig; visible: Set<string> }) {
   return (
     <section id="top" className="border-b border-border/60">
-      <div className="mx-auto grid max-w-6xl gap-12 px-6 py-20 sm:py-28 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-10 sm:py-12 lg:grid-cols-[1.4fr_1fr] lg:gap-16">
         <div className="flex flex-col justify-center">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             {site.title}
@@ -38,7 +38,7 @@ export function Hero({ site, visible }: { site: SiteConfig; visible: Set<string>
             visible={visible}
           />
         </div>
-        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-foreground/5 lg:aspect-auto lg:min-h-[560px]">
+        <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-foreground/5 lg:aspect-auto lg:min-h-[500px]">
           <Image
             src="/portrait-jen.webp"
             alt={`${site.name}, ${site.title}`}

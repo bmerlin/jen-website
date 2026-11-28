@@ -15,7 +15,7 @@ export function ExperienceSection({
       id="experience"
       className="border-b border-border/60 bg-secondary/40"
     >
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
           {config.eyebrow}
         </p>
@@ -24,7 +24,7 @@ export function ExperienceSection({
             {config.heading}
           </h2>
         )}
-        <ol className="mt-12 space-y-10">
+        <ol className="mt-8 space-y-8">
           {experience.map((role) => (
             <li
               key={role._id}

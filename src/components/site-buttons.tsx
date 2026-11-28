@@ -21,7 +21,7 @@ export function SiteButtons({
   site,
   visible,
   onDark = false,
-  className = "mt-10",
+  className = "mt-8",
 }: {
   buttons?: ButtonConfig[];
   site: SiteConfig;

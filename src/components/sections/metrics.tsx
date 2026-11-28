@@ -11,7 +11,7 @@ export function MetricsBand({
 }: SectionProps & { metrics: Metric[] }) {
   return (
     <section id="metrics" className="border-b border-border/60">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
           {config.eyebrow}
         </p>
@@ -20,7 +20,7 @@ export function MetricsBand({
             {config.heading}
           </h2>
         )}
-        <div className="mt-12 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">
           {metrics.map((m) => (
             <div key={m._id} className="bg-card p-6">
               <p className="font-serif text-5xl leading-none tracking-tight text-primary">

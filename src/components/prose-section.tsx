@@ -23,7 +23,7 @@ export function ProseSection({
       id={config.key}
       className={`border-b border-border/60 ${tinted ? "bg-secondary/40" : ""}`}
     >
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
         {config.eyebrow && (
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             {config.eyebrow}
@@ -39,14 +39,14 @@ export function ProseSection({
             {config.subheading}
           </p>
         )}
-        <div className="mt-8 max-w-3xl space-y-5 text-base leading-7 text-foreground/85">
+        <div className="mt-6 max-w-3xl space-y-5 text-base leading-7 text-foreground/85">
           {paragraphs(config.body).map((p) => (
             <p key={p}>{p}</p>
           ))}
           <RichText value={config.richBody} />
         </div>
         {table?.rows?.length ? (
-          <div className="mt-12 overflow-hidden rounded-lg border border-border">
+          <div className="mt-8 overflow-hidden rounded-lg border border-border">
             <table className="w-full text-left text-sm">
               {(table.leftHeader || table.rightHeader) && (
                 <thead className="bg-muted/60 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">

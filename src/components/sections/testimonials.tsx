@@ -11,7 +11,7 @@ export function TestimonialsSection({
 }: SectionProps & { testimonials: Testimonial[] }) {
   return (
     <section id="testimonials" className="border-b border-border/60">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-24">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
           {config.eyebrow}
         </p>
@@ -20,7 +20,7 @@ export function TestimonialsSection({
             {config.heading}
           </h2>
         )}
-        <div className="mt-12 grid gap-6 sm:grid-cols-2">
+        <div className="mt-8 grid gap-6 sm:grid-cols-2">
           {testimonials.map((t) => (
             <figure
               key={t._id}

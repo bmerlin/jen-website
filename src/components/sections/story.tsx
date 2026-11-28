@@ -7,7 +7,7 @@ import type { SectionProps } from "./types";
 export function PivotNarrative({ config, site, visible }: SectionProps) {
   return (
     <section id="story" className="border-b border-border/60 bg-secondary/40">
-      <div className="mx-auto grid max-w-5xl gap-10 px-6 py-20 sm:grid-cols-[1fr_2fr] sm:py-28">
+      <div className="mx-auto grid max-w-5xl gap-8 px-6 py-12 sm:grid-cols-[1fr_2fr] sm:py-16">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
             {config.eyebrow}

@@ -7,7 +7,7 @@ import type { SectionProps } from "./types";
 export function ContactSection({ config, site, visible }: SectionProps) {
   return (
     <section id="contact" className="bg-primary text-primary-foreground">
-      <div className="mx-auto max-w-5xl px-6 py-20 sm:py-28">
+      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
         <p className="font-mono text-xs uppercase tracking-[0.2em] opacity-70">
           {config.eyebrow}
         </p>
@@ -72,7 +72,7 @@ export function ContactSection({ config, site, visible }: SectionProps) {
             </div>
           )}
         </dl>
-        <p className="mt-12 text-sm opacity-70">Based in {site.location}.</p>
+        <p className="mt-8 text-sm opacity-70">Based in {site.location}.</p>
       </div>
     </section>
   );
