@@ -2,6 +2,7 @@ import { SiteButtons } from "@/components/site-buttons";
 import type { SkillGroup } from "@/sanity/types";
 
 import type { SectionProps } from "./types";
+
 export function SkillsSection({
   config,
   site,

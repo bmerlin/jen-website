@@ -3,6 +3,7 @@ import { SiteButtons } from "@/components/site-buttons";
 import { paragraphs } from "@/lib/layout";
 
 import type { SectionProps } from "./types";
+
 export function ContactSection({ config, site, visible }: SectionProps) {
   return (
     <section id="contact" className="bg-primary text-primary-foreground">

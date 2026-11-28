@@ -87,9 +87,17 @@ export default async function Home() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:text-primary-foreground"
+      >
+        Skip to content
+      </a>
       <Nav site={site} visible={visible} />
-      <Hero site={site} visible={visible} />
-      {sections.map(render)}
+      <main id="main">
+        <Hero site={site} visible={visible} />
+        {sections.map(render)}
+      </main>
       <Footer site={site} />
     </div>
   );

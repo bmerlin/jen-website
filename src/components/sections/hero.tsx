@@ -3,6 +3,7 @@ import Image from "next/image";
 import { SiteButtons } from "@/components/site-buttons";
 import { DEFAULT_HERO_BUTTONS } from "@/lib/layout";
 import type { SiteConfig } from "@/sanity/types";
+
 export function Hero({ site, visible }: { site: SiteConfig; visible: Set<string> }) {
   return (
     <section id="top" className="border-b border-border/60">
@@ -39,7 +40,7 @@ export function Hero({ site, visible }: { site: SiteConfig; visible: Set<string>
         </div>
         <div className="relative aspect-[3/4] overflow-hidden rounded-lg bg-foreground/5 lg:aspect-auto lg:min-h-[560px]">
           <Image
-            src="/portrait-jen.jpg"
+            src="/portrait-jen.webp"
             alt={`${site.name}, ${site.title}`}
             fill
             priority

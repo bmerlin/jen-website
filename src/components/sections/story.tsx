@@ -3,6 +3,7 @@ import { SiteButtons } from "@/components/site-buttons";
 import { paragraphs } from "@/lib/layout";
 
 import type { SectionProps } from "./types";
+
 export function PivotNarrative({ config, site, visible }: SectionProps) {
   return (
     <section id="story" className="border-b border-border/60 bg-secondary/40">

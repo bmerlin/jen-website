@@ -127,5 +127,19 @@
   }
   html {
     @apply font-sans;
+    /* Menu links land below the sticky bar instead of under it. */
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  /* A clear keyboard-focus ring; currentColor keeps it visible on the dark Contact band. */
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 }

@@ -2,6 +2,7 @@ import { SiteButtons } from "@/components/site-buttons";
 import type { Testimonial } from "@/sanity/types";
 
 import type { SectionProps } from "./types";
+
 export function TestimonialsSection({
   config,
   site,

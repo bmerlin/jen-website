@@ -1,63 +1,46 @@
 import type { ButtonConfig, NavLinkConfig, SectionConfig, SectionKey, SiteConfig } from "@/sanity/types";
 
-// Fallbacks mirror the copy that was hard-coded before the layout moved into
-// Sanity, so the site renders identically when a field is left blank.
+// Fallbacks used only if Site settings has no sections configured (e.g. a
+// fresh dataset). Neutral on purpose: labels and order only, no copy — the
+// words live in Sanity.
 export type ResolvedSection = SectionConfig & { eyebrow: string; heading: string };
 
+const neutral = (key: SectionKey, eyebrow: string): ResolvedSection => ({ key, eyebrow, heading: "" });
+
 export const DEFAULT_SECTIONS: ResolvedSection[] = [
-  {
-    key: "story",
-    eyebrow: "The Story",
-    heading: "Why pharmaceutical sales. Why now.",
-    body:
-      "Pharmaceutical sales asks for a specific intersection: scientific literacy a clinician will respect, and the discipline of consultative, relationship-driven selling. I’ve been building both ends of that intersection for the better part of a decade — first by training, then by practice, and now by choice.",
-  },
-  { key: "metrics", eyebrow: "By the Numbers", heading: "A track record of revenue, relationships, and reach." },
-  { key: "experience", eyebrow: "Experience", heading: "Fifteen plus years of commercial leadership." },
-  { key: "education", eyebrow: "Education", heading: "A clinical foundation, not a career-change crash course." },
-  { key: "skills", eyebrow: "Capabilities", heading: "What I bring to a territory." },
-  { key: "testimonials", eyebrow: "References", heading: "What collaborators say." },
-  { key: "consulting", eyebrow: "Consulting", heading: "" },
-  { key: "mountain", eyebrow: "On The Mountain Resilience Project", heading: "" },
-  {
-    key: "contact",
-    eyebrow: "Contact",
-    heading: "Ready to talk territory.",
-    body:
-      "For recruiters, hiring managers, and district managers — the fastest way to reach me is email. I respond within one business day.",
-  },
+  neutral("story", "About"),
+  neutral("experience", "Experience"),
+  neutral("metrics", "Results"),
+  neutral("education", "Education"),
+  neutral("skills", "Capabilities"),
+  neutral("consulting", "Consulting"),
+  neutral("mountain", "On The Mountain Resilience Project"),
+  neutral("testimonials", "References"),
+  neutral("contact", "Contact"),
 ];
 
 export const DEFAULT_HERO_BUTTONS: ButtonConfig[] = [
   { label: "Get in touch", linkType: "section", section: "contact", style: "primary" },
-  { label: "Read the pivot story", linkType: "section", section: "story", style: "secondary" },
 ];
 
 export const DEFAULT_NAV: NavLinkConfig[] = [
-  { label: "Story", section: "story" },
+  { label: "About", section: "story" },
   { label: "Experience", section: "experience" },
-  { label: "Education", section: "education" },
   { label: "Contact", section: "contact" },
 ];
 
 const defaultFor = (key: SectionKey) => DEFAULT_SECTIONS.find((d) => d.key === key)!;
 
-// Sections in Jen's chosen order, hidden ones dropped. Until she has set up
-// sections in the Studio, the original layout and copy are used. Once she has,
-// her fields are taken as written — a blank heading means no heading, not the
-// old default (which would resurface retired copy).
+// Sections in Jen's chosen order, hidden ones dropped, fields taken as written
+// (a blank heading means no heading). Falls back to DEFAULT_SECTIONS only when
+// nothing is configured.
 export function resolveSections(site: SiteConfig): ResolvedSection[] {
-  const configured = Boolean(site.sections?.length);
-  const chosen: SectionConfig[] = configured ? site.sections! : DEFAULT_SECTIONS;
+  const chosen: SectionConfig[] = site.sections?.length ? site.sections : DEFAULT_SECTIONS;
   const seen = new Set<SectionKey>();
   return chosen
     .filter((s) => s.key && defaultFor(s.key) && !seen.has(s.key) && seen.add(s.key))
     .filter((s) => !s.hidden)
-    .map((s) => {
-      if (configured) return { ...s, eyebrow: s.eyebrow ?? "", heading: s.heading ?? "" };
-      const legacyHeading = s.key === "experience" ? site.experienceHeading : undefined;
-      return { ...s, heading: legacyHeading || s.heading || "", eyebrow: s.eyebrow ?? "" };
-    });
+    .map((s) => ({ ...s, eyebrow: s.eyebrow ?? "", heading: s.heading ?? "" }));
 }
 
 // Plain-text paragraphs: blank lines separate paragraphs.

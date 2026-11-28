@@ -3,6 +3,7 @@ import { formatRange } from "@/lib/format";
 import type { Experience } from "@/sanity/types";
 
 import type { SectionProps } from "./types";
+
 export function ExperienceSection({
   config,
   site,

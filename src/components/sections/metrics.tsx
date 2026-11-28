@@ -2,6 +2,7 @@ import { SiteButtons } from "@/components/site-buttons";
 import type { Metric } from "@/sanity/types";
 
 import type { SectionProps } from "./types";
+
 export function MetricsBand({
   config,
   site,

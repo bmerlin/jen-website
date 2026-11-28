@@ -41,8 +41,29 @@ function renderSpan(span: Span, defs: MarkDef[]): ReactNode {
   return <span key={span._key}>{node}</span>;
 }
 
-function renderBlock(block: PortableTextBlock): ReactNode {
+// A paragraph ending in a bare source domain ("… lives. pmc.ncbi.nlm.nih.gov")
+// shows that domain as a small, muted source note rather than as stray text.
+const TRAILING_SOURCE = /\s((?:[a-z0-9-]+\.)+(?:gov|org|edu|com|net|int))\s*$/i;
+
+function splitTrailingSource(block: PortableTextBlock): { block: PortableTextBlock; source?: string } {
+  const kids = block.children ?? [];
+  const last = kids[kids.length - 1];
+  const m = last && !last.marks?.length ? last.text.match(TRAILING_SOURCE) : null;
+  if (!m) return { block };
+  const trimmed = { ...last, text: last.text.slice(0, m.index) };
+  return { block: { ...block, children: [...kids.slice(0, -1), trimmed] }, source: m[1] };
+}
+
+function renderBlock(raw: PortableTextBlock): ReactNode {
+  const { block, source } = raw.style === "normal" || !raw.style ? splitTrailingSource(raw) : { block: raw };
   const children = (block.children ?? []).map((s) => renderSpan(s, block.markDefs ?? []));
+  if (source) {
+    children.push(
+      <span key="source" className="ml-2 whitespace-nowrap font-mono text-xs text-muted-foreground">
+        {source}
+      </span>,
+    );
+  }
   switch (block.style) {
     case "h3":
       return (
