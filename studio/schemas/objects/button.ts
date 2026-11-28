@@ -4,6 +4,8 @@ import { SECTION_OPTIONS, sectionTitle } from "./sections";
 
 const LINK_TYPES = [
   { title: "Jump to a section of the page", value: "section" },
+  { title: "Jump to the consulting inquiry form", value: "inquiry" },
+  { title: "Open the On The Mountain Resilience Project page", value: "mountainPage" },
   { title: "Email me (uses the email in Site settings)", value: "email" },
   { title: "Call me (uses the phone in Site settings)", value: "phone" },
   { title: "LinkedIn profile", value: "linkedin" },

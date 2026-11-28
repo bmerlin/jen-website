@@ -18,7 +18,13 @@ export type SiteConfig = {
   linkedin?: string;
   resumeUrl?: string;
   heroButtons?: ButtonConfig[];
+  navButton?: ButtonConfig;
   navLinks?: NavLinkConfig[];
+  inquiryHeading?: string;
+  inquiryText?: string;
+  inquiryNeeds?: string[];
+  bookingUrl?: string;
+  formEndpoint?: string;
   sections?: SectionConfig[];
 };
 
@@ -33,12 +39,14 @@ export type SectionKey =
   | "mountain"
   | "contact";
 
-export type NavTarget = SectionKey | "top";
+export const MOUNTAIN_PAGE = "page:on-the-mountain";
+export const MOUNTAIN_PATH = "/on-the-mountain";
+export type NavTarget = SectionKey | "top" | typeof MOUNTAIN_PAGE;
 
 export type ButtonConfig = {
   _key?: string;
   label: string;
-  linkType: "section" | "email" | "phone" | "linkedin" | "resume" | "url";
+  linkType: "section" | "inquiry" | "mountainPage" | "email" | "phone" | "linkedin" | "resume" | "url";
   section?: SectionKey;
   url?: string;
   style?: "primary" | "secondary";
@@ -65,7 +73,29 @@ export type SectionConfig = {
     rightHeader?: string;
     rows?: { _key: string; term: string; detail?: string }[];
   };
+  footnote?: string;
   buttons?: ButtonConfig[];
+};
+
+export type MountainPage = {
+  browserTitle?: string;
+  tagline?: string;
+  location?: string;
+  storyEyebrow?: string;
+  storyQuote?: string;
+  storyBody?: string;
+  researchEyebrow?: string;
+  researchStats?: { _key: string; value: string; text?: string; url?: string; linkLabel?: string }[];
+  researchBody?: string;
+  buildEyebrow?: string;
+  buildHeading?: string;
+  buildItems?: { _key: string; title: string; body?: string }[];
+  joinHeading?: string;
+  joinBody?: string;
+  joinOptions?: string[];
+  joinButton?: string;
+  privacyNote?: string;
+  crisisNote?: string;
 };
 
 export type Metric = {

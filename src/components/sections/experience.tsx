@@ -1,69 +1,65 @@
 import { SiteButtons } from "@/components/site-buttons";
-import { formatRange } from "@/lib/format";
-import type { Experience } from "@/sanity/types";
+import { formatMonth, formatRange } from "@/lib/format";
+import type { Education, Experience } from "@/sanity/types";
 
+import { CONTAINER, EYEBROW, H2, SECTION_PAD } from "./styles";
 import type { SectionProps } from "./types";
 
+// Roles on the right; education sits under the heading on the left.
 export function ExperienceSection({
   config,
   site,
   visible,
   experience,
-}: SectionProps & { experience: Experience[] }) {
+  education,
+}: SectionProps & { experience: Experience[]; education: Education[] }) {
   return (
-    <section
-      id="experience"
-      className="border-b border-border/60 bg-secondary/40"
-    >
-      <div className="mx-auto max-w-5xl px-6 py-12 sm:py-16">
-        <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
-          {config.eyebrow}
-        </p>
-        {config.heading && (
-          <h2 className="mt-4 font-serif text-3xl leading-tight sm:text-4xl">
-            {config.heading}
-          </h2>
-        )}
-        <ol className="mt-8 space-y-8">
-          {experience.map((role) => (
+    <section id="experience" className="border-t border-border">
+      <div className={`${CONTAINER} ${SECTION_PAD} flex flex-wrap gap-x-16 gap-y-8`}>
+        <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5">
+          {config.eyebrow && <p className={EYEBROW}>{config.eyebrow}</p>}
+          {config.heading && <h2 className={H2}>{config.heading}</h2>}
+          {education.length > 0 && (
+            <div className="flex flex-col gap-3 pt-6 text-[15px]">
+              <p className={EYEBROW}>Education</p>
+              {education.map((e) => (
+                <div key={e._id}>
+                  <p className="font-semibold">{e.credential}</p>
+                  {e.field && <p className="text-body">{e.field}</p>}
+                  <p className="text-muted-foreground">
+                    {e.institution}
+                    {e.endDate ? ` · ${formatMonth(e.endDate).replace(/^\w+ /, "")}` : ""}
+                    {e.status === "in-progress" ? " · In progress" : ""}
+                    {e.status === "planned" ? " · Planned" : ""}
+                  </p>
+                </div>
+              ))}
+            </div>
+          )}
+          <SiteButtons buttons={config.buttons} site={site} visible={visible} />
+        </div>
+        <ol className="flex min-w-0 flex-[2_1_520px] flex-col">
+          {experience.map((role, i) => (
             <li
               key={role._id}
-              className="grid gap-6 border-t border-border/70 pt-8 sm:grid-cols-[1fr_2fr]"
+              className={`border-t border-border py-5 ${i === experience.length - 1 ? "border-b" : ""}`}
             >
-              <div>
-                <p className="font-serif text-xl leading-tight">
-                  {role.company}
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {role.location}
-                </p>
-                <p className="mt-3 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-                  {formatRange(role.startDate, role.endDate)}
-                </p>
-              </div>
-              <div>
-                <p className="text-base font-medium">{role.role}</p>
-                {role.summary && (
-                  <p className="mt-3 text-sm leading-7 text-foreground/85">
-                    {role.summary}
-                  </p>
-                )}
-                <ul className="mt-4 space-y-2 text-sm leading-6 text-foreground/85">
+              <p className="font-serif text-[19px] text-ink">{role.company}</p>
+              <p className="mt-0.5 font-semibold">{role.role}</p>
+              <p className="mt-0.5 text-sm text-muted-foreground">
+                {[role.location, formatRange(role.startDate, role.endDate)].filter(Boolean).join(" · ")}
+              </p>
+              {role.summary && <p className="mt-1.5 text-body">{role.summary}</p>}
+              {(role.highlights ?? []).length > 0 && (
+                <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px] text-body">
                   {(role.highlights ?? []).map((h) => (
-                    <li key={h} className="flex gap-3">
-                      <span
-                        aria-hidden
-                        className="mt-2 inline-block size-1 shrink-0 rounded-full bg-primary"
-                      />
-                      <span>{h}</span>
-                    </li>
+                    <li key={h}>{h}</li>
                   ))}
                 </ul>
-              </div>
+              )}
             </li>
           ))}
         </ol>
-        <SiteButtons buttons={config.buttons} site={site} visible={visible} />
       </div>
     </section>
   );

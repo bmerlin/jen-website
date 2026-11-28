@@ -102,6 +102,41 @@ export const site = defineType({
       type: "url",
     }),
     defineField({
+      name: "inquiryHeading",
+      group: "contact",
+      title: "Inquiry form heading",
+      type: "string",
+    }),
+    defineField({
+      name: "inquiryText",
+      group: "contact",
+      title: "Inquiry form intro",
+      type: "text",
+      rows: 2,
+    }),
+    defineField({
+      name: "inquiryNeeds",
+      group: "contact",
+      title: "“What do you need help with?” choices",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
+      name: "bookingUrl",
+      group: "contact",
+      title: "Booking link (optional)",
+      description: "A Calendly or Google Calendar booking page. When set, the inquiry form shows “Or book a 20-minute call”.",
+      type: "url",
+    }),
+    defineField({
+      name: "formEndpoint",
+      group: "contact",
+      title: "Form service address (optional)",
+      description:
+        "Leave blank and the forms open the visitor’s email app with a pre-filled message to you. Paste a form service address (e.g. from Formspree) to have forms submit directly instead.",
+      type: "url",
+    }),
+    defineField({
       name: "resumeUrl",
       group: "contact",
       title: "Resume PDF URL (optional)",
@@ -116,6 +151,13 @@ export const site = defineType({
       type: "array",
       of: [{ type: "button" }],
       validation: (R) => R.max(3),
+    }),
+    defineField({
+      name: "navButton",
+      group: "layout",
+      title: "Button at the end of the top menu",
+      description: "Optional (e.g. “Book a call”).",
+      type: "button",
     }),
     defineField({
       name: "navLinks",

@@ -28,7 +28,7 @@ export function MobileMenu({ links }: { links: { key: string; href: string; labe
         aria-expanded={open}
         aria-controls="mobile-menu"
         onClick={() => setOpen((o) => !o)}
-        className="-mr-2 inline-flex h-10 items-center gap-2 rounded-md px-2 text-sm text-muted-foreground hover:text-foreground"
+        className="-mr-2 inline-flex h-10 items-center gap-2 rounded-md px-2 text-sm text-body hover:text-ink"
       >
         <span aria-hidden className="relative block h-3 w-4">
           <span
@@ -46,14 +46,14 @@ export function MobileMenu({ links }: { links: { key: string; href: string; labe
       {open && (
         <ul
           id="mobile-menu"
-          className="absolute inset-x-0 top-full border-b border-border/60 bg-background px-6 py-3 shadow-sm"
+          className="absolute inset-x-0 top-full border-b border-border bg-background px-6 py-3 shadow-sm"
         >
           {links.map((l) => (
             <li key={l.key}>
               <a
                 href={l.href}
                 onClick={() => setOpen(false)}
-                className="block py-3 text-base text-foreground/85 hover:text-foreground"
+                className="block py-3 text-base text-body hover:text-ink"
               >
                 {l.label}
               </a>

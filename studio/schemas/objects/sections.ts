@@ -13,8 +13,14 @@ export const SECTION_OPTIONS = [
   { title: "Contact", value: "contact" },
 ];
 
-// Menu links can also jump back to the top of the page.
-export const NAV_TARGETS = [{ title: "Top of page (Home)", value: "top" }, ...SECTION_OPTIONS];
+// Menu links can also jump to the top of the page or open the separate
+// On The Mountain page.
+export const MOUNTAIN_PAGE = "page:on-the-mountain";
+export const NAV_TARGETS = [
+  { title: "Top of page (Home)", value: "top" },
+  ...SECTION_OPTIONS,
+  { title: "On The Mountain Resilience Project page", value: MOUNTAIN_PAGE },
+];
 
 export const sectionTitle = (key?: string) =>
   NAV_TARGETS.find((o) => o.value === key)?.title ?? key ?? "Section";

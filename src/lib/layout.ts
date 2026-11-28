@@ -1,4 +1,20 @@
-import type { ButtonConfig, NavLinkConfig, SectionConfig, SectionKey, SiteConfig } from "@/sanity/types";
+import {
+  MOUNTAIN_PAGE,
+  MOUNTAIN_PATH,
+  type ButtonConfig,
+  type NavLinkConfig,
+  type SectionConfig,
+  type SectionKey,
+  type SiteConfig,
+} from "@/sanity/types";
+
+// Anchor of the consulting inquiry form (inside the Consulting section).
+export const INQUIRY_ID = "consulting-contact";
+
+// Where a menu link goes: a section anchor, or the separate project page.
+export const navHref = (target: string) => (target === MOUNTAIN_PAGE ? MOUNTAIN_PATH : `#${target}`);
+export const navTargetVisible = (target: string, visible: Set<string>) =>
+  target === MOUNTAIN_PAGE || visible.has(target);
 
 // Fallbacks used only if Site settings has no sections configured (e.g. a
 // fresh dataset). Neutral on purpose: labels and order only, no copy — the
@@ -53,6 +69,10 @@ export function buttonHref(b: ButtonConfig, site: SiteConfig, visible: Set<strin
   switch (b.linkType) {
     case "section":
       return b.section && visible.has(b.section) ? `#${b.section}` : null;
+    case "inquiry":
+      return visible.has("consulting") ? `#${INQUIRY_ID}` : null;
+    case "mountainPage":
+      return MOUNTAIN_PATH;
     case "email":
       return site.email ? `mailto:${site.email}` : null;
     case "phone":

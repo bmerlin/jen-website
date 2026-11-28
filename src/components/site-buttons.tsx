@@ -1,20 +1,26 @@
 import { buttonHref, isExternal } from "@/lib/layout";
 import type { ButtonConfig, SiteConfig } from "@/sanity/types";
 
+// Outline buttons only: Jen asked for no color-filled boxes or buttons.
 const BASE =
-  "inline-flex h-11 items-center rounded-md px-6 text-sm font-medium transition-colors";
+  "inline-flex min-h-12 items-center rounded-[2px] border px-6 text-[15px] transition-colors";
 
 const STYLES = {
-  // `onDark` is for the Contact band, which sits on the primary colour.
   light: {
-    primary: "bg-primary text-primary-foreground hover:bg-primary/90",
-    secondary: "border border-border bg-background hover:bg-muted",
+    primary: "border-primary font-semibold text-primary hover:bg-primary/5",
+    secondary: "border-primary/45 text-primary hover:bg-primary/5",
   },
+  // On the soft-black project banner and page.
   dark: {
-    primary: "bg-primary-foreground text-primary hover:bg-primary-foreground/90",
-    secondary: "border border-primary-foreground/40 hover:bg-primary-foreground/10",
+    primary: "border-gold font-semibold text-gold hover:bg-gold/10",
+    secondary: "border-gold/55 text-gold hover:bg-gold/10",
   },
 };
+
+export function buttonClass(style: ButtonConfig["style"], onDark = false) {
+  const palette = onDark ? STYLES.dark : STYLES.light;
+  return `${BASE} ${palette[style === "secondary" ? "secondary" : "primary"]}`;
+}
 
 export function SiteButtons({
   buttons,
@@ -34,7 +40,6 @@ export function SiteButtons({
     .filter((x): x is { b: ButtonConfig; href: string } => Boolean(x.href && x.b.label));
   if (!links.length) return null;
 
-  const palette = onDark ? STYLES.dark : STYLES.light;
   return (
     <div className={`${className} flex flex-wrap gap-3`}>
       {links.map(({ b, href }, i) => (
@@ -42,7 +47,7 @@ export function SiteButtons({
           key={b._key ?? i}
           href={href}
           {...(isExternal(href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-          className={`${BASE} ${palette[b.style === "secondary" ? "secondary" : "primary"]}`}
+          className={buttonClass(b.style, onDark)}
         >
           {b.label}
         </a>

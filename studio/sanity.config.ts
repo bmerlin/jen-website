@@ -4,9 +4,12 @@ import { structureTool } from "sanity/structure";
 
 import { schemaTypes } from "./schemas";
 
+// One-of-a-kind documents: no "create new", duplicate or delete.
+const SINGLETONS = ["site", "mountainPage"];
+
 export default defineConfig({
   name: "jen-website",
-  title: "Jen Brewster — Website",
+  title: "Jen Leigh Brewster — Website",
 
   projectId: process.env.SANITY_STUDIO_PROJECT_ID!,
   dataset: process.env.SANITY_STUDIO_DATASET ?? "production",
@@ -24,6 +27,15 @@ export default defineConfig({
               .child(
                 S.document().schemaType("site").documentId("site").title("Site settings")
               ),
+            S.listItem()
+              .title("On The Mountain page")
+              .id("mountainPage")
+              .child(
+                S.document()
+                  .schemaType("mountainPage")
+                  .documentId("mountainPage")
+                  .title("On The Mountain page")
+              ),
             S.divider(),
             S.documentTypeListItem("metric").title("Metrics"),
             S.documentTypeListItem("experience").title("Experience"),
@@ -37,14 +49,15 @@ export default defineConfig({
 
   schema: {
     types: schemaTypes,
-    // Hide the "Site" type from the global "create new" menu — singleton only.
-    templates: (templates) => templates.filter((t) => t.schemaType !== "site"),
+    // Hide singletons from the global "create new" menu.
+    templates: (templates) =>
+      templates.filter((t) => !SINGLETONS.includes(t.schemaType)),
   },
 
   document: {
-    // Disable "Duplicate" and "Delete" actions on the Site singleton.
+    // Disable "Duplicate" and "Delete" actions on singletons.
     actions: (input, context) =>
-      context.schemaType === "site"
+      SINGLETONS.includes(context.schemaType)
         ? input.filter(
             ({ action }) => action !== "duplicate" && action !== "delete"
           )

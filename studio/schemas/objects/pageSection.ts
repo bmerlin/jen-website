@@ -106,6 +106,13 @@ export const pageSection = defineType({
       ],
     }),
     defineField({
+      name: "footnote",
+      title: "Small note at the end",
+      description: "Optional. Shown in small text under a thin line (e.g. where to go for counseling services).",
+      type: "text",
+      rows: 2,
+    }),
+    defineField({
       name: "buttons",
       title: "Buttons",
       description: "Optional buttons at the end of this section. Drag to reorder.",

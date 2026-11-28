@@ -5,6 +5,7 @@ import type {
   Education,
   Experience,
   Metric,
+  MountainPage,
   SiteConfig,
   SkillGroup,
   Testimonial,
@@ -13,9 +14,11 @@ import type {
 const SITE_QUERY = groq`*[_type == "site"][0]{
   name, browserTitle, title, titleLine2, tagline, pivotStatement, description, experienceHeading, location,
   email, phone, linkedin, resumeUrl,
+  inquiryHeading, inquiryText, inquiryNeeds, bookingUrl, formEndpoint,
   heroButtons[]{_key, label, linkType, section, url, style},
+  navButton{label, linkType, section, url, style},
   navLinks[]{_key, label, section},
-  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, table,
+  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, table, footnote,
     buttons[]{_key, label, linkType, section, url, style}}
 }`;
 
@@ -27,7 +30,7 @@ const EXPERIENCE_QUERY = groq`*[_type == "experience"] | order(startDate desc){
   _id, company, role, location, startDate, endDate, summary, highlights
 }`;
 
-const EDUCATION_QUERY = groq`*[_type == "education"] | order(coalesce(endDate, "9999") desc){
+const EDUCATION_QUERY = groq`*[_type == "education"] | order(coalesce(endDate, "0000") desc){
   _id, institution, credential, field, startDate, endDate, status
 }`;
 
@@ -45,3 +48,13 @@ export const getExperience = () => sanityClient.fetch<Experience[]>(EXPERIENCE_Q
 export const getEducation = () => sanityClient.fetch<Education[]>(EDUCATION_QUERY);
 export const getSkills = () => sanityClient.fetch<SkillGroup[]>(SKILLS_QUERY);
 export const getTestimonials = () => sanityClient.fetch<Testimonial[]>(TESTIMONIALS_QUERY);
+
+const MOUNTAIN_QUERY = groq`*[_id == "mountainPage"][0]{
+  browserTitle, tagline, location, storyEyebrow, storyQuote, storyBody,
+  researchEyebrow, researchStats[]{_key, value, text, url, linkLabel}, researchBody,
+  buildEyebrow, buildHeading, buildItems[]{_key, title, body},
+  joinHeading, joinBody, joinOptions, joinButton, privacyNote, crisisNote
+}`;
+
+// Null until the page document exists; the page renders empty-but-valid then.
+export const getMountainPage = () => sanityClient.fetch<MountainPage | null>(MOUNTAIN_QUERY);
