@@ -32,6 +32,13 @@ export const mountainPage = defineType({
       title: "Location line",
       type: "string",
     }),
+    defineField({
+      name: "status",
+      group: "intro",
+      title: "Project status line",
+      description: "Shown beside the “Join the list” button so people know what they’re signing up for.",
+      type: "string",
+    }),
     defineField({ name: "storyEyebrow", group: "intro", title: "Story label", type: "string" }),
     defineField({
       name: "storyQuote",

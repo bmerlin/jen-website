@@ -89,7 +89,7 @@ export function InquiryForm({
       </label>
       <div className="col-span-full flex flex-wrap items-center gap-x-4 gap-y-2">
         <button type="submit" disabled={status === "sending"} className={`${buttonClass("primary")} cursor-pointer`}>
-          {status === "sending" ? "Sending…" : "Send inquiry"}
+          {status === "sending" ? "Sending…" : endpoint ? "Send inquiry" : "Open email draft"}
         </button>
         {!endpoint && <span className="text-sm text-muted-foreground">Opens your email app with your message ready to send.</span>}
         {status === "error" && (

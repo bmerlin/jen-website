@@ -81,6 +81,7 @@ export default async function MountainPage() {
             <a href="#join" className={buttonClass("primary", true)}>
               {p.joinButton ? `${p.joinButton} the list` : "Join the interest list"}
             </a>
+            {p.status && <p className="text-sm text-gold-muted">{p.status}</p>}
           </div>
         </section>
 

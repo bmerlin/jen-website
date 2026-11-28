@@ -74,6 +74,8 @@ export type SectionConfig = {
     rows?: { _key: string; term: string; detail?: string }[];
   };
   footnote?: string;
+  footnoteUrl?: string;
+  footnoteLinkText?: string;
   buttons?: ButtonConfig[];
 };
 
@@ -81,6 +83,7 @@ export type MountainPage = {
   browserTitle?: string;
   tagline?: string;
   location?: string;
+  status?: string;
   storyEyebrow?: string;
   storyQuote?: string;
   storyBody?: string;

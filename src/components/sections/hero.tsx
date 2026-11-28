@@ -24,7 +24,12 @@ export function Hero({ site, visible }: { site: SiteConfig; visible: Set<string>
           </h1>
           <div className="flex flex-col gap-1 text-[15px] tracking-[0.06em] text-primary">
             <span className="font-semibold">{site.title}</span>
-            {site.titleLine2 && <span>{site.titleLine2}</span>}
+            {site.titleLine2 && (
+              <span>
+                <span className="sr-only">, </span>
+                {site.titleLine2}
+              </span>
+            )}
           </div>
           <p className="max-w-[560px] text-[19px] leading-relaxed text-body">{site.tagline}</p>
           <SiteButtons

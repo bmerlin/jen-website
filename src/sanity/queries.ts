@@ -18,7 +18,7 @@ const SITE_QUERY = groq`*[_type == "site"][0]{
   heroButtons[]{_key, label, linkType, section, url, style},
   navButton{label, linkType, section, url, style},
   navLinks[]{_key, label, section},
-  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, table, footnote,
+  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, table, footnote, footnoteUrl, footnoteLinkText,
     buttons[]{_key, label, linkType, section, url, style}}
 }`;
 
@@ -50,7 +50,7 @@ export const getSkills = () => sanityClient.fetch<SkillGroup[]>(SKILLS_QUERY);
 export const getTestimonials = () => sanityClient.fetch<Testimonial[]>(TESTIMONIALS_QUERY);
 
 const MOUNTAIN_QUERY = groq`*[_id == "mountainPage"][0]{
-  browserTitle, tagline, location, storyEyebrow, storyQuote, storyBody,
+  browserTitle, tagline, location, status, storyEyebrow, storyQuote, storyBody,
   researchEyebrow, researchStats[]{_key, value, text, url, linkLabel}, researchBody,
   buildEyebrow, buildHeading, buildItems[]{_key, title, body},
   joinHeading, joinBody, joinOptions, joinButton, privacyNote, crisisNote

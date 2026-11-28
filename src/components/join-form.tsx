@@ -77,6 +77,7 @@ export function JoinForm({
       <button type="submit" disabled={status === "sending"} className={`${buttonClass("primary", true)} cursor-pointer`}>
         {status === "sending" ? "Sending…" : buttonLabel}
       </button>
+      {!endpoint && <p className="w-full text-sm text-gold-muted">Opens your email app with your sign-up ready to send.</p>}
       {status === "error" && (
         <p className="w-full text-sm text-[#f0b4a8]">That didn’t go through. Please email {email} directly.</p>
       )}

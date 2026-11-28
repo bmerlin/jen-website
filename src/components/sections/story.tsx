@@ -22,11 +22,32 @@ export function PivotNarrative({ config, site, visible }: SectionProps) {
           ))}
           <RichText value={config.richBody} />
           {config.footnote && (
-            <p className="border-t border-border pt-3.5 text-[15px] text-muted-foreground">{config.footnote}</p>
+            <p className="border-t border-border pt-3.5 text-[15px] text-muted-foreground">
+              <Footnote text={config.footnote} url={config.footnoteUrl} linkText={config.footnoteLinkText} />
+            </p>
           )}
           <SiteButtons buttons={config.buttons} site={site} visible={visible} className="pt-2" />
         </div>
       </div>
     </section>
+  );
+}
+
+// Links the chosen words in the note (or the whole note) when a link is set.
+function Footnote({ text, url, linkText }: { text: string; url?: string; linkText?: string }) {
+  if (!url) return text;
+  const link = (words: string) => (
+    <a href={url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-2 hover:text-ink">
+      {words}
+    </a>
+  );
+  const i = linkText ? text.indexOf(linkText) : -1;
+  if (!linkText || i < 0) return link(text);
+  return (
+    <>
+      {text.slice(0, i)}
+      {link(linkText)}
+      {text.slice(i + linkText.length)}
+    </>
   );
 }

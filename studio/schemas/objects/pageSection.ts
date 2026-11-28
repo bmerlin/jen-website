@@ -113,6 +113,18 @@ export const pageSection = defineType({
       rows: 2,
     }),
     defineField({
+      name: "footnoteUrl",
+      title: "Small note link",
+      description: "Optional. A web address to link from the note (e.g. L’esprit’s website).",
+      type: "url",
+    }),
+    defineField({
+      name: "footnoteLinkText",
+      title: "Words to link in the note",
+      description: "Copy the exact words from the note to turn into the link. Blank links the whole note.",
+      type: "string",
+    }),
+    defineField({
       name: "buttons",
       title: "Buttons",
       description: "Optional buttons at the end of this section. Drag to reorder.",
