@@ -71,6 +71,8 @@ export function buttonHref(b: ButtonConfig, site: SiteConfig, visible: Set<strin
       return b.section && visible.has(b.section) ? `#${b.section}` : null;
     case "inquiry":
       return visible.has("consulting") ? `#${INQUIRY_ID}` : null;
+    case "booking":
+      return site.bookingUrl ?? null;
     case "mountainPage":
       return MOUNTAIN_PATH;
     case "email":

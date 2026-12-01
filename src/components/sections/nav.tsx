@@ -1,6 +1,6 @@
 import { MobileMenu } from "@/components/mobile-menu";
 import { buttonClass } from "@/components/site-buttons";
-import { buttonHref, DEFAULT_NAV, navHref, navTargetVisible } from "@/lib/layout";
+import { buttonHref, DEFAULT_NAV, isExternal, navHref, navTargetVisible } from "@/lib/layout";
 import type { SiteConfig } from "@/sanity/types";
 
 import { CONTAINER } from "./styles";
@@ -32,7 +32,10 @@ export function Nav({ site, visible }: { site: SiteConfig; visible: Set<string> 
             ))}
           </ul>
           {cta && ctaHref && (
-            <a href={ctaHref} className={`${buttonClass("primary")} min-h-11 px-[18px]`}>
+            <a
+              href={ctaHref}
+              {...(isExternal(ctaHref) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className={`${buttonClass("primary")} min-h-11 px-[18px]`}>
               {cta.label}
             </a>
           )}

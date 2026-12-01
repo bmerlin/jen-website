@@ -42,7 +42,7 @@ export function ConsultingSection({ config, site, visible }: SectionProps) {
             {site.inquiryText && <p className="text-body">{site.inquiryText}</p>}
             {site.bookingUrl && (
               <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className={`${buttonClass("secondary")} self-start`}>
-                Or book a 20-minute call
+                Or book a call
               </a>
             )}
             <a href={`mailto:${site.email}`} className="text-[15px] text-muted-foreground hover:text-ink">

@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { isExternal } from "@/lib/layout";
+
 // Phone/tablet menu: a button that opens the section links as a panel under
 // the sticky bar. Closes on link tap, Escape, or when widened past lg.
 export function MobileMenu({ links }: { links: { key: string; href: string; label: string }[] }) {
@@ -52,6 +54,7 @@ export function MobileMenu({ links }: { links: { key: string; href: string; labe
             <li key={l.key}>
               <a
                 href={l.href}
+                {...(isExternal(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                 onClick={() => setOpen(false)}
                 className="block py-3 text-base text-body hover:text-ink"
               >

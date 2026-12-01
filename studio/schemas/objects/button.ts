@@ -5,6 +5,7 @@ import { SECTION_OPTIONS, sectionTitle } from "./sections";
 const LINK_TYPES = [
   { title: "Jump to a section of the page", value: "section" },
   { title: "Jump to the consulting inquiry form", value: "inquiry" },
+  { title: "Book a call (uses the booking link in Site settings)", value: "booking" },
   { title: "Open the On The Mountain Resilience Project page", value: "mountainPage" },
   { title: "Email me (uses the email in Site settings)", value: "email" },
   { title: "Call me (uses the phone in Site settings)", value: "phone" },
@@ -63,8 +64,8 @@ export const button = defineType({
       type: "string",
       options: {
         list: [
-          { title: "Solid (main action)", value: "primary" },
-          { title: "Outline (secondary)", value: "secondary" },
+          { title: "Main", value: "primary" },
+          { title: "Secondary", value: "secondary" },
         ],
         layout: "radio",
         direction: "horizontal",

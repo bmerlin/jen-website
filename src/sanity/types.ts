@@ -46,7 +46,7 @@ export type NavTarget = SectionKey | "top" | typeof MOUNTAIN_PAGE;
 export type ButtonConfig = {
   _key?: string;
   label: string;
-  linkType: "section" | "inquiry" | "mountainPage" | "email" | "phone" | "linkedin" | "resume" | "url";
+  linkType: "section" | "inquiry" | "booking" | "mountainPage" | "email" | "phone" | "linkedin" | "resume" | "url";
   section?: SectionKey;
   url?: string;
   style?: "primary" | "secondary";
