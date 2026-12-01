@@ -39,7 +39,7 @@ export function JoinForm({
       }
       return;
     }
-    const body = `Please add me to the partners and supporters list.\n\nEmail: ${from}\nInterested in: ${interest}`;
+    const body = `Please add me to the partners and supporters list.\n\nEmail: ${from}\nInterested in: ${interest || "Not specified"}`;
     window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
@@ -68,9 +68,16 @@ export function JoinForm({
             I’m interested in
           </label>
           <select id="join-interest" name="interest" className={`${field} flex-[0_1_200px]`}>
-            {options.map((o) => (
-              <option key={o}>{o}</option>
-            ))}
+            {options.map((o, i) =>
+              // A first choice ending in "…" (e.g. "I’m interested in…") is a prompt, not an answer.
+              i === 0 && /(…|\.\.\.)$/.test(o) ? (
+                <option key={o} value="">
+                  {o}
+                </option>
+              ) : (
+                <option key={o}>{o}</option>
+              ),
+            )}
           </select>
         </>
       )}
