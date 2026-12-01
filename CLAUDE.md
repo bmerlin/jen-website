@@ -48,5 +48,6 @@ Studio is Sanity v6 (needs Node ≥ 22.12); deploy it with `npx sanity deploy` f
   Rich text is rendered by `src/components/rich-text.tsx` instead.
 - `rm -rf .next` before a local build to check content: Next's fetch cache otherwise serves stale Sanity data.
 - `public/og-image.jpg` and `public/og-mountain.jpg` (link-preview cards) are static images with text baked in;
-  regenerate them if her name/title or the logo change. `public/otm-logo-black.webp` is cropped from a colorway
-  preview — replace it with the original logo file when Jen sends it.
+  regenerate them if her name/title or the logo change. The logo is Jen's original (`public/otm-logo-original.png`,
+  gold on pure black); `otm-logo.webp`/`.png` are that file with the black keyed to transparency (alpha = brightest
+  channel), so it sits on any dark background without a visible box.

@@ -66,14 +66,14 @@ export default async function MountainPage() {
         {/* The logo is the page title. */}
         <section>
           <div className={`${WRAP} flex max-w-[960px] flex-col items-center gap-5 pb-[72px] pt-14 text-center`}>
-            <h1 className="w-full max-w-[860px]">
+            <h1 className="w-full max-w-[720px]">
               <Image
-                src="/otm-logo-black.webp"
+                src="/otm-logo.webp"
                 alt={PAGE_TITLE}
-                width={867}
-                height={423}
+                width={1180}
+                height={689}
                 priority
-                className="h-auto w-full [mask-image:radial-gradient(ellipse_at_center,#000_64%,transparent_100%)]"
+                className="h-auto w-full"
               />
             </h1>
             {p.tagline && <p className="max-w-[620px] text-xl text-balance">{p.tagline}</p>}
