@@ -1,19 +1,20 @@
 import { buttonHref, isExternal } from "@/lib/layout";
 import type { ButtonConfig, SiteConfig } from "@/sanity/types";
 
-// Outline buttons only: Jen asked for no color-filled boxes or buttons.
+// Outline buttons only: Jen asked for no color-filled boxes or buttons, and for every
+// button to have the same bold outline (primary and secondary look identical).
 const BASE =
   "inline-flex min-h-12 items-center rounded-[2px] border px-6 text-[15px] transition-colors";
 
 const STYLES = {
   light: {
     primary: "border-primary font-semibold text-primary hover:bg-primary/5",
-    secondary: "border-primary/45 text-primary hover:bg-primary/5",
+    secondary: "border-primary font-semibold text-primary hover:bg-primary/5",
   },
   // On the soft-black project banner and page.
   dark: {
     primary: "border-gold font-semibold text-gold hover:bg-gold/10",
-    secondary: "border-gold/55 text-gold hover:bg-gold/10",
+    secondary: "border-gold font-semibold text-gold hover:bg-gold/10",
   },
 };
 
