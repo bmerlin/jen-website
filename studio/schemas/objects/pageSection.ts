@@ -48,6 +48,13 @@ export const pageSection = defineType({
       rows: 6,
     }),
     defineField({
+      name: "items",
+      title: "List",
+      description: "Optional short list (e.g. the kinds of organizations you work with). Drag to reorder.",
+      type: "array",
+      of: [{ type: "string" }],
+    }),
+    defineField({
       name: "richBody",
       title: "Rich text",
       description: "Paragraphs with subheadings, bullet lists, bold, and links. Shown after the plain paragraphs.",

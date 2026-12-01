@@ -13,6 +13,7 @@ export function ConsultingSection({ config, site, visible }: SectionProps) {
         <div className="flex max-w-[760px] flex-col gap-3.5">
           {config.eyebrow && <p className={EYEBROW}>{config.eyebrow}</p>}
           {config.heading && <h2 className={H2}>{config.heading}</h2>}
+          {config.subheading && <p className="font-serif text-xl text-ink">{config.subheading}</p>}
           {paragraphs(config.body).map((p) => (
             <p key={p} className="text-[17px] leading-relaxed">
               {p}

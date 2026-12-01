@@ -8,6 +8,7 @@ export const SECTION_OPTIONS = [
   { title: "Education", value: "education" },
   { title: "Capabilities", value: "skills" },
   { title: "References", value: "testimonials" },
+  { title: "Who I Partner With", value: "partners" },
   { title: "Consulting", value: "consulting" },
   { title: "On The Mountain Resilience Project", value: "mountain" },
   { title: "Contact", value: "contact" },

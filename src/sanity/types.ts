@@ -35,6 +35,7 @@ export type SectionKey =
   | "education"
   | "skills"
   | "testimonials"
+  | "partners"
   | "consulting"
   | "mountain"
   | "contact";
@@ -66,6 +67,7 @@ export type SectionConfig = {
   heading?: string;
   subheading?: string;
   body?: string;
+  items?: string[];
   // Portable Text blocks; rendered by components/rich-text.tsx.
   richBody?: PortableTextBlock[];
   table?: {

@@ -4,6 +4,7 @@ import { EducationSection } from "@/components/sections/education";
 import { ExperienceSection } from "@/components/sections/experience";
 import { Hero } from "@/components/sections/hero";
 import { MetricsBand } from "@/components/sections/metrics";
+import { PartnersSection } from "@/components/sections/partners";
 import { MountainBanner } from "@/components/sections/mountain-banner";
 import { Nav } from "@/components/sections/nav";
 import { SkillsSection } from "@/components/sections/skills";
@@ -60,6 +61,8 @@ export default async function Home() {
         return <SkillsSection key={sec.key} config={sec} skills={skills} {...ctx} />;
       case "testimonials":
         return <TestimonialsSection key={sec.key} config={sec} testimonials={testimonials} {...ctx} />;
+      case "partners":
+        return <PartnersSection key={sec.key} config={sec} {...ctx} />;
       case "consulting":
         return <ConsultingSection key={sec.key} config={sec} {...ctx} />;
       case "mountain":

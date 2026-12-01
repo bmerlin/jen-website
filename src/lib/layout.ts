@@ -29,6 +29,7 @@ export const DEFAULT_SECTIONS: ResolvedSection[] = [
   neutral("metrics", "Results"),
   neutral("education", "Education"),
   neutral("skills", "Capabilities"),
+  neutral("partners", "Who I Partner With"),
   neutral("consulting", "Consulting"),
   neutral("mountain", "On The Mountain Resilience Project"),
   neutral("testimonials", "References"),

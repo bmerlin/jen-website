@@ -18,7 +18,7 @@ const SITE_QUERY = groq`*[_type == "site"][0]{
   heroButtons[]{_key, label, linkType, section, url, style},
   navButton{label, linkType, section, url, style},
   navLinks[]{_key, label, section},
-  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, table, footnote, footnoteUrl, footnoteLinkText,
+  sections[]{_key, key, hidden, eyebrow, heading, subheading, body, richBody, items, table, footnote, footnoteUrl, footnoteLinkText,
     buttons[]{_key, label, linkType, section, url, style}}
 }`;
 

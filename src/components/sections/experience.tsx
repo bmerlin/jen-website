@@ -1,5 +1,6 @@
 import { SiteButtons } from "@/components/site-buttons";
 import { formatMonth, formatRange } from "@/lib/format";
+import { paragraphs } from "@/lib/layout";
 import type { Education, Experience } from "@/sanity/types";
 
 import { CONTAINER, EYEBROW, H2, SECTION_PAD } from "./styles";
@@ -19,6 +20,12 @@ export function ExperienceSection({
         <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-3.5">
           {config.eyebrow && <p className={EYEBROW}>{config.eyebrow}</p>}
           {config.heading && <h2 className={H2}>{config.heading}</h2>}
+          {config.subheading && <p className="font-serif text-xl text-ink">{config.subheading}</p>}
+          {paragraphs(config.body).map((p) => (
+            <p key={p} className="text-[16px] leading-relaxed text-body">
+              {p}
+            </p>
+          ))}
           {education.length > 0 && (
             <div className="flex flex-col gap-3 pt-6 text-[15px]">
               <p className={EYEBROW}>Education</p>
